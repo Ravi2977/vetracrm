@@ -1007,5 +1007,83 @@
   "attribution_required": false,
   "query": "phone",
   "rejected": []
+ },
+ "billing-software-benefits": {
+  "id": "e3b099a9-bd2d-4858-9a2a-2d8f33f90f73",
+  "title": "Photo of a large flower arrangement on a flower shop counter. Flowers include roses and sunflowers.",
+  "creator": "Aida Correa-Jackson",
+  "creator_url": "https://lovebuiltlife.com",
+  "source": "wordpress",
+  "landing_url": "https://wordpress.org/photos/photo/316547d24a/",
+  "license": "CC0 1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "attribution_required": false,
+  "query": "shop counter",
+  "rejected": []
+ },
+ "business-automation-software": {
+  "id": "5fdf9e5f-3d99-4ac7-b214-52fe654d067d",
+  "title": "The image shows the internal components of an open printer or copier. Various mechanical and electronic parts are visible, including gears, wires, and connectors. The machine appears to be disassembled, revealing its intricate inner workings.",
+  "creator": "Moses Cursor Ssebunya",
+  "creator_url": "https://mosescursor.com",
+  "source": "wordpress",
+  "landing_url": "https://wordpress.org/photos/photo/92767e8576/",
+  "license": "CC0 1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "attribution_required": false,
+  "query": "gears machine",
+  "rejected": []
+ },
+ "choose-software-development-company": {
+  "id": "333e5862-aa57-4112-8271-62caf621cb4f",
+  "title": "",
+  "creator": "startupphotos",
+  "creator_url": "https://www.flickr.com/photos/120262924@N05",
+  "source": "flickr",
+  "landing_url": "https://www.flickr.com/photos/120262924@N05/13134024614",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "attribution_required": true,
+  "query": "office team laptop",
+  "rejected": []
+ },
+ "crm-features-guide": {
+  "id": "143e40b5-7fd5-4a49-85c3-8685c8b26de7",
+  "title": "A reddish-brown dog in an orange harness rides in a car, gazing calmly toward the dashboard navigation screen beside the driver.",
+  "creator": "brodiex1926",
+  "creator_url": "https://wordpress.org/photos/author/brodiex1926/",
+  "source": "wordpress",
+  "landing_url": "https://wordpress.org/photos/photo/7856b0cc2b/",
+  "license": "CC0 1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "attribution_required": false,
+  "query": "dashboard screen",
+  "rejected": []
+ },
+ "crm-software-benefits": {
+  "id": "98013261-c898-4a07-a80f-7a8aba7982e5",
+  "title": "Liip team meeting",
+  "creator": "lejoe",
+  "creator_url": "https://www.flickr.com/photos/21458229@N00",
+  "source": "flickr",
+  "landing_url": "https://www.flickr.com/photos/21458229@N00/2800660239",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "attribution_required": true,
+  "query": "team meeting office",
+  "rejected": []
+ },
+ "crm-vs-erp": {
+  "id": "e2bfb506-3296-4336-ac37-416f32a0a0de",
+  "title": "Comparing Office document renderings",
+  "creator": "Kai Hendry",
+  "creator_url": "https://www.flickr.com/photos/16105436@N00",
+  "source": "flickr",
+  "landing_url": "https://www.flickr.com/photos/16105436@N00/188626785",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "attribution_required": true,
+  "query": "office documents",
+  "rejected": []
  }
 }

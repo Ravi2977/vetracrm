@@ -16,7 +16,8 @@ SKIP_DIRS = {".git", "src", "google-apps-script", "node_modules", "assets"}
 VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "track", "wbr",
         "path", "rect", "circle"}
 # Purane URLs jo kabhi nahi tootne chahiye
-MUST_EXIST = ["/", "/features/", "/cloud-crm/", "/self-hosted-crm/", "/blog/", "/privacy.html", "/thanks.html"]
+MUST_EXIST = ["/", "/features/", "/cloud-crm/", "/self-hosted-crm/", "/blog/", "/privacy.html", "/thanks.html",
+              "/indiamart-crm-software/", "/whatsapp-crm-software/"]
 
 
 class Page(HTMLParser):

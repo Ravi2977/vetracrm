@@ -81,6 +81,22 @@ QUERIES = {
     "website-maintenance-checklist": "checklist", "what-is-software-amc": "computer repair",
     "website-backup-strategy": "hard disk", "ssl-certificate-expired": "https padlock",
     "developer-left-take-over-website": "laptop programmer",
+    # SEO keyword plan (Dec 2026)
+    "crm-software-benefits": "team meeting office", "crm-features-guide": "dashboard screen",
+    "crm-vs-erp": "office documents", "sales-pipeline-management": "business chart",
+    "track-sales-leads": "sales meeting", "track-indiamart-enquiries": "phone notebook",
+    "whatsapp-business-automation": "smartphone message", "whatsapp-chatbot-for-business": "chat phone",
+    "what-is-gst-billing-software": "bill payment", "billing-software-benefits": "shop counter",
+    "manual-billing-vs-billing-software": "calculator paper", "quotation-management-software": "business documents desk",
+    "what-is-inventory-management-software": "warehouse shelves", "inventory-management-software-benefits": "retail store shelves",
+    "stock-management-methods": "storage boxes", "improve-inventory-tracking": "barcode scanner",
+    "what-is-pharmacy-management-software": "medicine pharmacy", "pharmacy-billing-software-benefits": "pharmacist",
+    "medical-store-stock-management": "medicine boxes", "lab-management-software-benefits": "laboratory",
+    "lab-report-management": "medical report", "what-is-hospital-management-software": "hospital corridor",
+    "hospital-management-system-benefits": "doctor hospital", "opd-management-software": "clinic reception",
+    "custom-software-development-process": "software developers", "business-automation-software": "gears machine",
+    "choose-software-development-company": "office team laptop", "why-small-business-needs-website": "small shop owner",
+    "mobile-app-development-process": "mobile phone design",
 }
 
 
