@@ -24,7 +24,7 @@ ROOT = os.path.dirname(SRC)
 OUT_DIR = os.path.join(ROOT, "assets", "blog")
 META = os.path.join(SRC, "content", "blog-images.json")
 W, H = 960, 504
-UA = "vetra-site-image-fetch/1.0"
+UA = "VetraSiteImageFetch/1.0 (https://vetracrm.in; blog cover images)"
 
 # slug -> search query (English stock-photo keywords)
 QUERIES = {
@@ -81,32 +81,70 @@ QUERIES = {
     "website-maintenance-checklist": "checklist", "what-is-software-amc": "computer repair",
     "website-backup-strategy": "hard disk", "ssl-certificate-expired": "https padlock",
     "developer-left-take-over-website": "laptop programmer",
-    # SEO keyword plan (Dec 2026)
-    "crm-software-benefits": "team meeting office", "crm-features-guide": "dashboard screen",
-    "crm-vs-erp": "office documents", "sales-pipeline-management": "business chart",
-    "track-sales-leads": "sales meeting", "track-indiamart-enquiries": "phone notebook",
-    "whatsapp-business-automation": "smartphone message", "whatsapp-chatbot-for-business": "chat phone",
-    "what-is-gst-billing-software": "bill payment", "billing-software-benefits": "shop counter",
-    "manual-billing-vs-billing-software": "calculator paper", "quotation-management-software": "business documents desk",
-    "what-is-inventory-management-software": "warehouse shelves", "inventory-management-software-benefits": "retail store shelves",
-    "stock-management-methods": "storage boxes", "improve-inventory-tracking": "barcode scanner",
-    "what-is-pharmacy-management-software": "medicine pharmacy", "pharmacy-billing-software-benefits": "pharmacist",
-    "medical-store-stock-management": "medicine boxes", "lab-management-software-benefits": "laboratory",
-    "lab-report-management": "medical report", "what-is-hospital-management-software": "hospital corridor",
-    "hospital-management-system-benefits": "doctor hospital", "opd-management-software": "clinic reception",
-    "custom-software-development-process": "software developers", "business-automation-software": "gears machine",
-    "choose-software-development-company": "office team laptop", "why-small-business-needs-website": "small shop owner",
-    "mobile-app-development-process": "mobile phone design",
+    # SEO keyword plan (Dec 2026) — context-specific queries
+    "crm-software-benefits": "sales team office laptop", "crm-features-guide": "CRM software dashboard",
+    "crm-vs-erp": "enterprise resource planning", "sales-pipeline-management": "sales funnel",
+    "track-sales-leads": "salesman telephone office", "track-indiamart-enquiries": "industrial supplier warehouse India",
+    "whatsapp-business-automation": "WhatsApp smartphone", "whatsapp-chatbot-for-business": "chatbot",
+    "what-is-gst-billing-software": "GST invoice India", "billing-software-benefits": "billing counter shop India",
+    "manual-billing-vs-billing-software": "handwritten bill receipt", "quotation-management-software": "business documents signing",
+    "what-is-inventory-management-software": "warehouse inventory shelves", "inventory-management-software-benefits": "retail store shelves products",
+    "stock-management-methods": "stockroom boxes shelves", "improve-inventory-tracking": "barcode scanner warehouse",
+    "what-is-pharmacy-management-software": "pharmacy shelves medicines", "pharmacy-billing-software-benefits": "pharmacist counter",
+    "medical-store-stock-management": "medical store India", "lab-management-software-benefits": "pathology laboratory",
+    "lab-report-management": "blood test report", "what-is-hospital-management-software": "hospital reception India",
+    "hospital-management-system-benefits": "hospital ward beds", "opd-management-software": "outpatient department hospital India",
+    "custom-software-development-process": "software developers team", "business-automation-software": "office automation computer",
+    "choose-software-development-company": "software company office India", "why-small-business-needs-website": "website on laptop screen",
+    "mobile-app-development-process": "mobile app design wireframe",
 }
 
 
 # (license, source) stages — pehle CC0, phir commercial-use allowed CC BY / BY-SA (credit dikhana zaroori).
 # NC (non-commercial) aur ND (no-derivatives) kabhi nahi — business site + crop ke liye allowed nahi.
-STAGES = [("cc0", "wordpress"), ("by,by-sa", "flickr")]
+STAGES = [("cc0", "wordpress"), ("by,by-sa", "flickr"), ("any", "wikimedia")]
 LICENSE_URLS = {"cc0": "https://creativecommons.org/publicdomain/zero/1.0/"}
 
 
+def search_wikimedia(q):
+    """Wikimedia Commons — sirf CC0 / public domain / CC BY / CC BY-SA (NC/ND Commons par allowed hi nahi)."""
+    import html as _h, re as _re
+    params = urllib.parse.urlencode({"action": "query", "format": "json", "generator": "search",
+                                     "gsrsearch": f"filetype:bitmap {q}", "gsrnamespace": 6, "gsrlimit": 20,
+                                     "prop": "imageinfo", "iiprop": "url|size|extmetadata", "iiurlwidth": 1600})
+    req = urllib.request.Request(f"https://commons.wikimedia.org/w/api.php?{params}", headers={"User-Agent": UA})
+    with urllib.request.urlopen(req, timeout=30) as r:
+        pages = (json.load(r).get("query") or {}).get("pages", {})
+    out = []
+    for pg in sorted(pages.values(), key=lambda x: x.get("index", 0)):
+        ii = (pg.get("imageinfo") or [{}])[0]
+        em = ii.get("extmetadata") or {}
+        val = lambda k: _h.unescape(_re.sub(r"<[^>]+>", "", (em.get(k) or {}).get("value", ""))).strip()
+        short = val("LicenseShortName").lower()
+        if "nc" in short.split("-") or "nd" in short.split("-") or "non-commercial" in short:
+            continue
+        if short.startswith("cc0"):
+            lic = "cc0"
+        elif "public domain" in short or short == "pd":
+            lic = "pdm"
+        elif short.startswith("cc by-sa"):
+            lic = "by-sa"
+        elif short.startswith("cc by"):
+            lic = "by"
+        else:
+            continue
+        ver = _re.search(r"(\d\.\d)", short)
+        out.append({"id": "wm-" + str(pg.get("pageid")), "title": val("ObjectName") or pg.get("title", "").replace("File:", "").rsplit(".", 1)[0],
+                    "creator": val("Artist")[:80] or "unknown", "creator_url": None, "source": "wikimedia",
+                    "foreign_landing_url": ii.get("descriptionurl"), "license": lic,
+                    "license_version": ver.group(1) if ver else "", "license_url": val("LicenseUrl") or None,
+                    "url": ii.get("thumburl") or ii.get("url"), "width": ii.get("width") or 0})
+    return out
+
+
 def search(q, license_, source, page=1):
+    if source == "wikimedia":
+        return search_wikimedia(q)
     params = urllib.parse.urlencode({"q": q, "license": license_, "source": source,
                                      "page_size": 20, "page": page, "mature": "false"})
     req = urllib.request.Request(f"https://api.openverse.org/v1/images/?{params}", headers={"User-Agent": UA})
@@ -164,12 +202,13 @@ def main():
                 try:
                     results = search(qq, license_, source)
                 except Exception as e:  # noqa: BLE001
-                    print(f"  search failed for {qq!r}: {e}")
+                    if "429" not in str(e):
+                        print(f"  search failed for {qq!r} ({source}): {e}")
                     continue
                 for r in results:
                     if r["id"] in used or r["id"] in rejected.get(slug, set()) or (r.get("width") or 0) < W:
                         continue
-                    if r.get("license") not in ("cc0", "by", "by-sa"):
+                    if r.get("license") not in ("cc0", "pdm", "by", "by-sa"):
                         continue
                     with tempfile.TemporaryDirectory() as td:
                         tmp = os.path.join(td, "in.jpg")
@@ -186,9 +225,9 @@ def main():
                     meta[slug] = {"id": r["id"], "title": r.get("title"), "creator": r.get("creator"),
                                   "creator_url": r.get("creator_url"), "source": r.get("source"),
                                   "landing_url": r.get("foreign_landing_url"),
-                                  "license": ("CC0 1.0" if lic == "cc0" else f"CC {lic.upper()} {r.get('license_version', '')}".strip()),
+                                  "license": ("CC0 1.0" if lic == "cc0" else "Public domain" if lic == "pdm" else f"CC {lic.upper()} {r.get('license_version', '')}".strip()),
                                   "license_url": r.get("license_url") or LICENSE_URLS.get(lic),
-                                  "attribution_required": lic != "cc0", "query": qq,
+                                  "attribution_required": lic not in ("cc0", "pdm"), "query": qq,
                                   "rejected": sorted(rejected.get(slug, set()))}
                     used.add(r["id"])
                     print(f"✓ {slug:45} ← [{lic}] {str(r.get('title'))[:50]}")

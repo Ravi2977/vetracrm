@@ -462,7 +462,7 @@ def post_image(p):
 def image_credit(img):
     title = esc(img.get("title") or "Photo")
     creator = esc(img.get("creator") or "unknown")
-    src_name = {"wordpress": "WordPress Photo Directory", "flickr": "Flickr"}.get(img.get("source"), img.get("source") or "")
+    src_name = {"wordpress": "WordPress Photo Directory", "flickr": "Flickr", "wikimedia": "Wikimedia Commons"}.get(img.get("source"), img.get("source") or "")
     lic = f'<a href="{esc(img["license_url"])}" rel="license noopener" target="_blank">{esc(img["license"])}</a>' if img.get("license_url") else esc(img.get("license", ""))
     link = f'<a href="{esc(img["landing_url"])}" rel="noopener" target="_blank">{title}</a>' if img.get("landing_url") else title
     cropped = ", cropped" if img.get("attribution_required") else ""
