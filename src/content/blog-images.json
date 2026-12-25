@@ -1434,5 +1434,35 @@
   "alt": "Pharmacy counter with billing computer",
   "locked": true,
   "rejected": []
+ },
+ "react-vs-nextjs-business-website": {
+  "id": "f4689a3f-b404-4998-8d6e-3b0cc845b79b",
+  "title": "The JavaScript Code",
+  "creator": "Dmitry Baranovskiy",
+  "creator_url": "https://www.flickr.com/photos/89943077@N00",
+  "source": "flickr",
+  "landing_url": "https://www.flickr.com/photos/89943077@N00/2378867408",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "attribution_required": true,
+  "query": "javascript code screen",
+  "rejected": [],
+  "alt": "Close-up of JavaScript code on a screen",
+  "locked": true
+ },
+ "wordpress-vs-shopify-vs-custom-website": {
+  "id": "68b56825-0a42-4aad-a024-5978a0b2e972",
+  "title": "Coding",
+  "creator": "Semtrio",
+  "creator_url": "https://www.flickr.com/photos/163837264@N07",
+  "source": "flickr",
+  "landing_url": "https://www.flickr.com/photos/163837264@N07/43368152754",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "attribution_required": true,
+  "query": "web developer code laptop",
+  "rejected": [],
+  "alt": "Website code open on a laptop screen",
+  "locked": true
  }
 }

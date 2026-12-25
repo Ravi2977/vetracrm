@@ -97,6 +97,7 @@ QUERIES = {
     "custom-software-development-process": "software developers team", "business-automation-software": "office automation computer",
     "choose-software-development-company": "software company office India", "why-small-business-needs-website": "website on laptop screen",
     "mobile-app-development-process": "mobile app design wireframe",
+    "wordpress-vs-shopify-vs-custom-website": "web developer code laptop", "react-vs-nextjs-business-website": "javascript code screen",
 }
 
 
