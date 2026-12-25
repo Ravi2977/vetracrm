@@ -295,8 +295,13 @@ PRODUCTS = [
 ]
 
 # ----------------------------------------------------------------------------- SERVICES
+TECH_LINKS = {"React": "/react-development/", "Next.js": "/nextjs-development/", "Node.js": "/nodejs-development/",
+              "WordPress": "/wordpress-development/", "Shopify": "/shopify-development/"}
+
+
 def tech(rows):
-    cards = "".join(f'<div class="card"><h3>{t}</h3><div class="tags">{"".join(f"<span>{x}</span>" for x in xs)}</div></div>' for t, xs in rows)
+    tag = lambda x: f'<a href="{TECH_LINKS[x]}">{x}</a>' if x in TECH_LINKS else f"<span>{x}</span>"
+    cards = "".join(f'<div class="card"><h3>{t}</h3><div class="tags">{"".join(tag(x) for x in xs)}</div></div>' for t, xs in rows)
     return (f'<section class="section" aria-labelledby="tech-title"><div class="wrap"><div class="sec-head"><span class="eyebrow">Technology</span>'
             f'<h2 id="tech-title">Modern, proven <span class="grad-text">technology</span></h2></div><div class="cards">{cards}</div></div></section>')
 
@@ -340,7 +345,7 @@ SERVICES = [
             ("⛨", "SSL, hosting & security", "Secure hosting, SSL, backups and security updates."),
             ("↻", "Redesigns & migrations", "Move an old site to a modern one without losing Google rankings."),
         ],
-        "extra_html": tech([("Frontend", ["HTML/CSS", "React", "Next.js", "Tailwind"]), ("Backend & CMS", ["Node.js", "PHP / Laravel", "WordPress", "Headless CMS"]), ("Hosting", ["Cloud VPS", "Vercel", "GitHub Pages", "Your own server"])]),
+        "extra_html": tech([("Frontend", ["HTML/CSS", "React", "Next.js", "Tailwind"]), ("Backend & CMS", ["Node.js", "Express.js", "PHP / Laravel", "WordPress", "Shopify", "Headless CMS"]), ("Hosting", ["Cloud VPS", "Vercel", "GitHub Pages", "Your own server"])]),
         "who_title": 'Websites for <span class="grad-text">Indian businesses</span>',
         "who": [("🏭", "Manufacturers & exporters", "Product catalogues that win B2B enquiries."),
                 ("🛍", "Retail & D2C brands", "Online stores that sell around the clock."),
@@ -353,6 +358,7 @@ SERVICES = [
             ("Can website enquiries go into my CRM?", "Yes. Contact and enquiry forms can send leads directly into Vetra CRM, with alerts to your team."),
             ("Do you provide hosting and maintenance?", "Yes. We can host your website, manage SSL and backups, and provide ongoing maintenance and support."),
             ("Can I update the website myself?", "Yes. Where you need it, we add an easy way to update pages, products and blog posts."),
+            ("Which technologies do you build websites with?", "We build on <a href=\"/wordpress-development/\">WordPress</a>, <a href=\"/shopify-development/\">Shopify</a>, <a href=\"/nextjs-development/\">Next.js</a>, <a href=\"/react-development/\">React.js</a> and <a href=\"/nodejs-development/\">Node.js with Express.js</a>, and pick the one that fits your goals. Read <a href=\"/blog/wordpress-vs-shopify-vs-custom-website.html\">WordPress vs Shopify vs custom website</a>."),
             ("How much does a website cost?", "Cost depends on pages, design and features such as e-commerce or integrations. Share your requirements and we'll send a fixed written quote."),
         ],
     },

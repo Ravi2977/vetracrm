@@ -33,7 +33,7 @@ GA_ID = "G-WYN8PXTC22"
 WHATSAPP_NUMBER = "918604275934"
 WA_TEXT = "Hi, I'd like a demo of Vetra CRM."
 OFFER_END = "2026-12-26T00:00:00+05:30"   # is time ke baad offer bar/chip/prices apne aap chhup jaate hain
-CSS_VERSION = "9"                          # CSS badlo to ise badhao (browser cache tod deta hai)
+CSS_VERSION = "10"                          # CSS badlo to ise badhao (browser cache tod deta hai)
 SOCIAL = [
     ("Facebook", "https://www.facebook.com/people/Vetra-Crm/61596019807651/", '<path d="M13.4 21v-8.2h2.8l.4-3.2h-3.2V7.5c0-.9.3-1.5 1.6-1.5h1.7V3.1c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.4H7.2v3.2H10V21h3.4Z"/>'),
     ("Instagram", "https://www.instagram.com/vetracrm/", '<rect x="3.2" y="3.2" width="17.6" height="17.6" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.7" cy="6.6" r="1.2"/>'),
@@ -157,7 +157,7 @@ def footer():
       <p>Business software and app development for Indian businesses. Cloud, desktop and mobile.</p>
     </div>
     <nav class="footer-col" aria-label="Products"><h4>Products</h4><a href="/cloud-crm/">Cloud CRM</a><a href="/self-hosted-crm/">Self-Hosted CRM</a><a href="/indiamart-crm-software/">IndiaMART CRM</a><a href="/whatsapp-crm-software/">WhatsApp CRM</a>{prods}<a href="/pharma-wholesale-software/">Pharma Wholesale Software</a></nav>
-    <nav class="footer-col" aria-label="Services"><h4>Services</h4>{svcs}</nav>
+    <nav class="footer-col" aria-label="Services"><h4>Services</h4>{svcs}<a href="/wordpress-development/">WordPress Development</a><a href="/shopify-development/">Shopify Development</a><a href="/react-development/">React.js Development</a><a href="/nextjs-development/">Next.js Development</a><a href="/nodejs-development/">Node.js Development</a></nav>
     <nav class="footer-col" aria-label="Company"><h4>Company</h4><a href="/about/">About</a><a href="/pricing/">Pricing</a><a href="/integrations/">Integrations</a><a href="/blog/">Blog</a><a href="/contact/">Contact</a><a href="/privacy.html">Privacy</a></nav>
   </div>
   <div class="wrap footer-bottom">
