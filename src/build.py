@@ -24,7 +24,7 @@ import sys
 SRC = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(SRC)
 sys.path.insert(0, SRC)
-from catalog import PRODUCTS, SERVICES, BLOG_CATEGORIES, INTERESTS  # noqa: E402
+from catalog import PRODUCTS, SERVICES, BLOG_CATEGORIES, INTERESTS, work_section  # noqa: E402
 import crm  # noqa: E402
 
 SITE = "https://vetracrm.in"
@@ -33,7 +33,7 @@ GA_ID = "G-WYN8PXTC22"
 WHATSAPP_NUMBER = "918604275934"
 WA_TEXT = "Hi, I'd like a demo of Vetra CRM."
 OFFER_END = "2026-12-26T00:00:00+05:30"   # is time ke baad offer bar/chip/prices apne aap chhup jaate hain
-CSS_VERSION = "10"                          # CSS badlo to ise badhao (browser cache tod deta hai)
+CSS_VERSION = "11"                          # CSS badlo to ise badhao (browser cache tod deta hai)
 SOCIAL = [
     ("Facebook", "https://www.facebook.com/people/Vetra-Crm/61596019807651/", '<path d="M13.4 21v-8.2h2.8l.4-3.2h-3.2V7.5c0-.9.3-1.5 1.6-1.5h1.7V3.1c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.4H7.2v3.2H10V21h3.4Z"/>'),
     ("Instagram", "https://www.instagram.com/vetracrm/", '<rect x="3.2" y="3.2" width="17.6" height="17.6" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.7" cy="6.6" r="1.2"/>'),
@@ -264,6 +264,7 @@ def expand_tokens(body, meta):
     body = (body.replace("{{crm_nav}}", crm.features_nav()).replace("{{crm_groups}}", crm.features_groups())
             .replace("{{crm_matrix}}", crm.matrix()).replace("{{crm_plans_detailed}}", crm.plans_html(True))
             .replace("{{crm_plans}}", crm.plans_html(False)))
+    body = re.sub(r"\{\{work:([\w,-]+)\}\}", lambda m: work_section(m.group(1).split(",")), body)
     body = re.sub(r"\{\{wa:([\w-]+)\}\}", lambda m: wa_button(m.group(1)), body)
     body = re.sub(r"\{\{contact(?::([^}]*))?\}\}", lambda m: contact_section(m.group(1) or meta.get("interest")), body)
     return body

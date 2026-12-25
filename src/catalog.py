@@ -295,6 +295,39 @@ PRODUCTS = [
 ]
 
 # ----------------------------------------------------------------------------- SERVICES
+# Portfolio: screenshots live in assets/work/<key>.jpg (800x500). Use {{work:key1,key2}} in any page.
+PROJECTS = {
+    "travel-forex": ("ITS Travels &amp; Karnation Forex", "https://travel-forex.com/", "travel-forex.com",
+                     "Travel and forex portal with flights, hotels, holidays, visa and forex sections, customer login and lead capture forms.",
+                     ["Next.js", "React", "Lead forms"]),
+    "tripogram": ("Tripogram", "https://tripogram.com/", "tripogram.com",
+                  "Travel blog on WordPress with destination, adventure, heritage and travel guide categories.",
+                  ["WordPress", "Blog", "SEO"]),
+    "physiqo": ("PhysiQo", "https://physiqo.in/", "physiqo.in",
+                "Home physiotherapy booking website for Noida with WhatsApp booking, local SEO pages and a blog.",
+                ["HTML", "Tailwind CSS", "Local SEO"]),
+    "vetracrm-crm": ("Vetra CRM web app", "/features/", "crm.vetracrm.in",
+                     "Cloud CRM for leads, follow-ups, quotations, orders, WhatsApp and GST invoices, with a secure admin panel.",
+                     ["React", "Vite", "Web app"]),
+    "vetracrm-site": ("Vetra website", "/", "vetracrm.in",
+                      "This website: 140+ fast, SEO-ready pages and a blog, built with a custom static site generator.",
+                      ["Custom code", "SEO", "Core Web Vitals"]),
+}
+
+
+def work_section(keys):
+    cards = []
+    for k in keys:
+        name, url, label, text, tags = PROJECTS[k]
+        ext = ' target="_blank" rel="noopener"' if url.startswith("http") else ""
+        cards.append(f'<article class="card work-card"><a class="work-shot" href="{url}"{ext}><img src="/assets/work/{k}.jpg" alt="{name} website screenshot" width="800" height="500" loading="lazy" decoding="async"></a>'
+                     f'<h3>{name}</h3><p>{text}</p><div class="tags">{"".join(f"<span>{t}</span>" for t in tags)}</div>'
+                     f'<a class="link-arrow" href="{url}"{ext}>{label} <span>→</span></a></article>')
+    return ('<section class="section" aria-labelledby="work-title"><div class="wrap"><div class="sec-head"><span class="eyebrow">Our work</span>'
+            '<h2 id="work-title">Projects we have <span class="grad-text">built and launched</span></h2></div>'
+            f'<div class="cards">{"".join(cards)}</div></div></section>')
+
+
 TECH_LINKS = {"React": "/react-development/", "Next.js": "/nextjs-development/", "Node.js": "/nodejs-development/",
               "WordPress": "/wordpress-development/", "Shopify": "/shopify-development/"}
 
@@ -345,7 +378,7 @@ SERVICES = [
             ("⛨", "SSL, hosting & security", "Secure hosting, SSL, backups and security updates."),
             ("↻", "Redesigns & migrations", "Move an old site to a modern one without losing Google rankings."),
         ],
-        "extra_html": tech([("Frontend", ["HTML/CSS", "React", "Next.js", "Tailwind"]), ("Backend & CMS", ["Node.js", "Express.js", "PHP / Laravel", "WordPress", "Shopify", "Headless CMS"]), ("Hosting", ["Cloud VPS", "Vercel", "GitHub Pages", "Your own server"])]),
+        "extra_html": tech([("Frontend", ["HTML/CSS", "React", "Next.js", "Tailwind"]), ("Backend & CMS", ["Node.js", "Express.js", "PHP / Laravel", "WordPress", "Shopify", "Headless CMS"]), ("Hosting", ["Cloud VPS", "Vercel", "GitHub Pages", "Your own server"])]) + "{{work:travel-forex,physiqo,tripogram,vetracrm-site}}",
         "who_title": 'Websites for <span class="grad-text">Indian businesses</span>',
         "who": [("🏭", "Manufacturers & exporters", "Product catalogues that win B2B enquiries."),
                 ("🛍", "Retail & D2C brands", "Online stores that sell around the clock."),
@@ -484,7 +517,7 @@ SERVICES = [
             ("↻", "Legacy modernisation", "Replace old systems while keeping your data."),
             ("⛨", "Secure & scalable", "Security best practices, backups and room to grow."),
         ],
-        "extra_html": tech([("Web & backend", ["React", "Next.js", "Node.js", "Laravel", "Python"]), ("Apps", ["Flutter", "React Native", "Electron", ".NET"]), ("Data & cloud", ["PostgreSQL", "MySQL", "AWS", "Your own server"])]),
+        "extra_html": tech([("Web & backend", ["React", "Next.js", "Node.js", "Laravel", "Python"]), ("Apps", ["Flutter", "React Native", "Electron", ".NET"]), ("Data & cloud", ["PostgreSQL", "MySQL", "AWS", "Your own server"])]) + "{{work:vetracrm-crm,travel-forex}}",
         "who_title": 'Custom software for <span class="grad-text">growing companies</span>',
         "who": [("🏭", "Manufacturers", "Production planning, quality and dispatch."),
                 ("🚚", "Distributors & dealers", "Dealer portals, schemes and order tracking."),
