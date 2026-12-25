@@ -17,7 +17,7 @@ VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "met
         "path", "rect", "circle"}
 # Purane URLs jo kabhi nahi tootne chahiye
 MUST_EXIST = ["/", "/features/", "/cloud-crm/", "/self-hosted-crm/", "/blog/", "/privacy.html", "/thanks.html",
-              "/indiamart-crm-software/", "/whatsapp-crm-software/"]
+              "/indiamart-crm-software/", "/whatsapp-crm-software/", "/pharma-wholesale-software/"]
 
 
 class Page(HTMLParser):

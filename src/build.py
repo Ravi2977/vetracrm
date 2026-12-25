@@ -156,7 +156,7 @@ def footer():
       <a class="brand" href="/" aria-label="{BRAND} home"><img src="/assets/logo-v2.png" alt="Vetra" width="99" height="34" loading="lazy"><span>CRM</span></a>
       <p>Business software and app development for Indian businesses. Cloud, desktop and mobile.</p>
     </div>
-    <nav class="footer-col" aria-label="Products"><h4>Products</h4><a href="/cloud-crm/">Cloud CRM</a><a href="/self-hosted-crm/">Self-Hosted CRM</a><a href="/indiamart-crm-software/">IndiaMART CRM</a><a href="/whatsapp-crm-software/">WhatsApp CRM</a>{prods}</nav>
+    <nav class="footer-col" aria-label="Products"><h4>Products</h4><a href="/cloud-crm/">Cloud CRM</a><a href="/self-hosted-crm/">Self-Hosted CRM</a><a href="/indiamart-crm-software/">IndiaMART CRM</a><a href="/whatsapp-crm-software/">WhatsApp CRM</a>{prods}<a href="/pharma-wholesale-software/">Pharma Wholesale Software</a></nav>
     <nav class="footer-col" aria-label="Services"><h4>Services</h4>{svcs}</nav>
     <nav class="footer-col" aria-label="Company"><h4>Company</h4><a href="/about/">About</a><a href="/pricing/">Pricing</a><a href="/integrations/">Integrations</a><a href="/blog/">Blog</a><a href="/contact/">Contact</a><a href="/privacy.html">Privacy</a></nav>
   </div>

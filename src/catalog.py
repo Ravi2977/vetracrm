@@ -130,7 +130,7 @@ PRODUCTS = [
         "faqs": [
             ("Does the software track batch and expiry?", "Yes. Each purchase is stored batch-wise with its expiry date, billing can pick the nearest-expiry batch, and you get alerts for medicines expiring soon."),
             ("Can I search medicines by salt or composition?", "Yes. You can search by brand name or composition to find substitutes when a brand is out of stock."),
-            ("Is it suitable for pharma wholesalers?", "Yes. It supports bulk billing, party-wise outstanding, purchase entry with schemes, and supplier returns."),
+            ("Is it suitable for pharma wholesalers?", "Yes. It supports bulk billing, party-wise outstanding, purchase entry with schemes, and supplier returns. See <a href=\"/pharma-wholesale-software/\">pharma wholesale software</a> for the wholesale setup."),
             ("Is there a desktop version?", "Yes. Vetra Pharmacy is available as Windows desktop software and as a cloud version for stores that want access from anywhere."),
             ("Can you import my existing medicine data?", "Yes. During setup we help import your item list, batches and opening stock from Excel or your old software where possible."),
             ("What is pharmacy management software?", "Pharmacy management software runs the daily work of a medical shop: billing, batch and expiry tracking, purchases, stock and GST reports. Our guide <a href=\"/blog/what-is-pharmacy-management-software.html\">What is pharmacy management software?</a> explains it in detail."),
